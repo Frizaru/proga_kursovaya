@@ -4,63 +4,36 @@
 
 using namespace std;
 
-static bool isLibraryName(const string& name) {
-    const char* characters =
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.+-";
-    // В форме -l:файл двоеточие входит в сохранённое имя.
-    const size_t start = !name.empty() && name.front() == ':' ? 1 : 0;
-    return start < name.size() && name[start] != '-' &&
-           name.find_first_not_of(characters, start) == string::npos;
-}
-
 vector<Library> readLibraries(istream& input) {
     vector<Library> libraries;
     string line;
     size_t lineNumber = 0;
-    size_t flagLine = 0;  // Ноль означает, что ищем новый флаг.
-    bool continuedComment = false;
+    const char* nameCharacters =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.+-";
 
     while (getline(input, line)) {
         ++lineNumber;
-        if (!line.empty() && line.back() == '\r') {
-            line.pop_back();
-        }
-        const bool continues = !line.empty() && line.back() == '\\';
-        if (continues) {
-            line.pop_back();
-        }
-
-        const size_t commentStart = continuedComment ? 0 : line.find('#');
-        if (commentStart != string::npos) {
-            line.erase(commentStart);
-            continuedComment = continues;
+        const size_t comment = line.find('#');
+        if (comment != string::npos) {
+            line.erase(comment);
         }
 
         istringstream words(line);
         string word;
         while (words >> word) {
-            size_t flagStart = 0;
+            // Для записи LDLIBS=-lm берём часть после знака =.
             const size_t equals = word.find('=');
-            // В присваивании вроде LDLIBS=-lm флаг начинается после знака =.
             if (word.front() != '-' && equals != string::npos) {
-                flagStart = equals + 1;
+                word.erase(0, equals + 1);
+            }
+            if (word.size() < 3 || word.compare(0, 2, "-l") != 0) {
+                continue;
             }
 
-            if (word.compare(flagStart, 2, "-l") == 0) {
-                flagLine = lineNumber;
-                word.erase(0, flagStart + 2);
-                if (word.empty()) {
-                    continue;  // Имя после отдельного -l берём из следующего слова.
-                }
+            const string name = word.substr(2);
+            if (name.front() != '-' && name.find_first_not_of(nameCharacters) == string::npos) {
+                libraries.push_back({name, lineNumber});
             }
-
-            if (flagLine != 0 && isLibraryName(word)) {
-                libraries.push_back({word, flagLine});
-            }
-            flagLine = 0;
-        }
-        if (!continues) {
-            flagLine = 0;
         }
     }
 

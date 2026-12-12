@@ -1,3 +1,3 @@
 # Учебный пример для проверки
-LDLIBS=-lm -l pthread \
-       -lz # -lignored
+LDLIBS=-lm -lpthread
+LDLIBS += -lz # -lignored

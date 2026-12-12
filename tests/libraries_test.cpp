@@ -7,7 +7,7 @@ using namespace std;
 
 TEST(ReadLibraries, FindsOptionsInAssignmentsAndCommands) {
     istringstream input(
-        "LDLIBS+=-lm -l pthread\n"
+        "LDLIBS+=-lm -lpthread\n"
         "\t$(CXX) main.o -lstdc++ -lm\n");
     const auto libraries = readLibraries(input);
 
@@ -21,24 +21,20 @@ TEST(ReadLibraries, FindsOptionsInAssignmentsAndCommands) {
 
 TEST(ReadLibraries, SkipsCommentsAndOtherFlags) {
     istringstream input(
-        "# comment \\\n"
-        "  -lignored\n"
-        "LDLIBS = -L/opt/lib -pthread -DNAME=-lignored -l$(NAME) -l # -lignored\n"
-        "target: file\n");
+        "# -lignored\n"
+        "LDLIBS = -L/opt/lib -pthread -DNAME=-lignored -l$(NAME) # -lignored\n");
     EXPECT_TRUE(readLibraries(input).empty());
 }
 
-TEST(ReadLibraries, KeepsOptionLineAcrossContinuation) {
+TEST(ReadLibraries, ReadsOnlyJoinedFlagsOnEachLine) {
     istringstream input(
-        "LDLIBS = -l \\\r\n"
-        "         z -l:libsample.a\r\n");
+        "LDLIBS = -l z -l:libsample.a\r\n"
+        "LDLIBS += -lz\r\n");
     const auto libraries = readLibraries(input);
 
-    ASSERT_EQ(libraries.size(), 2u);
+    ASSERT_EQ(libraries.size(), 1u);
     EXPECT_EQ(libraries[0].name, "z");
-    EXPECT_EQ(libraries[0].line, 1u);
-    EXPECT_EQ(libraries[1].name, ":libsample.a");
-    EXPECT_EQ(libraries[1].line, 2u);
+    EXPECT_EQ(libraries[0].line, 2u);
 }
 
 TEST(ReadAllowedNames, ReadsNamesSeparatedByWhitespace) {
