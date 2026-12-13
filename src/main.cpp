@@ -27,7 +27,7 @@ int main(int argc, char* argv[]) {
     }
 
     try {
-        auto makefile = openInput(argv[2]);
+        ifstream makefile = openInput(argv[2]);
         const auto libraries = readLibraries(makefile);
         if (listMode) {
             set<string> printed;

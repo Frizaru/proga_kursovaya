@@ -13,10 +13,6 @@ vector<Library> readLibraries(istream& input) {
 
     while (getline(input, line)) {
         ++lineNumber;
-        const size_t comment = line.find('#');
-        if (comment != string::npos) {
-            line.erase(comment);
-        }
 
         istringstream words(line);
         string word;
