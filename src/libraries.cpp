@@ -17,11 +17,6 @@ vector<Library> readLibraries(istream& input) {
         istringstream words(line);
         string word;
         while (words >> word) {
-            // Для записи LDLIBS=-lm берём часть после знака =.
-            const size_t equals = word.find('=');
-            if (word.front() != '-' && equals != string::npos) {
-                word.erase(0, equals + 1);
-            }
             if (word.size() < 3 || word.compare(0, 2, "-l") != 0) {
                 continue;
             }

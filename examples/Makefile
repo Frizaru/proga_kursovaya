@@ -1,2 +1,2 @@
-LDLIBS=-lm -lpthread
-LDLIBS += -lz 
+LDLIBS = -lm -lpthread
+LDLIBS += -lz

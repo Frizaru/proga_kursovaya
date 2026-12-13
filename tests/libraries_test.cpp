@@ -8,7 +8,7 @@ using namespace std;
 
 void testFlags() {
     istringstream input(
-        "LDLIBS+=-lm -lpthread\n"
+        "LDLIBS += -lm -lpthread\n"
         "\t$(CXX) main.o -lstdc++ -lm\n");
     const auto libraries = readLibraries(input);
 
