@@ -1,5 +1,3 @@
-#pragma once
-
 #include <cstddef>
 #include <istream>
 #include <set>

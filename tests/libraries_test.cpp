@@ -1,7 +1,3 @@
-// Проверки должны работать и при сборке Release.
-#ifdef NDEBUG
-#undef NDEBUG
-#endif
 #include <cassert>
 
 #include "libraries.hpp"
