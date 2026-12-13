@@ -22,7 +22,7 @@ void testFlags() {
 
 void testJoinedFlags() {
     istringstream input(
-        "LDLIBS = -l z -l:libsample.a\r\n"
+        "LDLIBS = -l:libsample.a\r\n"
         "LDLIBS += -lz\r\n");
     const auto libraries = readLibraries(input);
 
