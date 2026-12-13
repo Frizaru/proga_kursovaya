@@ -15,9 +15,9 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-CMake использует установленный GoogleTest или загружает его при первой
-настройке. Для сборки только утилиты добавьте `-DBUILD_TESTING=OFF` к
-первой команде.
+Тесты используют стандартный assert. CTest запускает программу sec2_tests
+с четырьмя проверками. Для сборки только утилиты добавьте
+-DBUILD_TESTING=OFF к первой команде.
 
 ## Запуск
 
@@ -35,7 +35,7 @@ CMake использует установленный GoogleTest или загр
 регистр. В примере разрешены `m` и `pthread`, поэтому `check` выводит:
 
 ```text
-examples/Makefile:3: library not allowed: z
+examples/Makefile:2: library not allowed: z
 ```
 
 Для каждого найденного нарушения выводится отдельная запись.
