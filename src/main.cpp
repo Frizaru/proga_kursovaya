@@ -13,7 +13,6 @@ ifstream openInput(const char* path) {
         throw runtime_error(string("cannot open ") + path);
     }
 
-    input.exceptions(ios::badbit);
     return input;
 }
 
@@ -63,3 +62,17 @@ int main(int argc, char* argv[]) {
         return 2;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

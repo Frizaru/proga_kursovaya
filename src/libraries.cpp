@@ -8,11 +8,17 @@ vector<Library> readLibraries(istream& input) {
     vector<Library> libraries;
     string line;
     size_t lineNumber = 0;
+
     const char* nameCharacters =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.+-";
 
     while (getline(input, line)) {
         ++lineNumber;
+
+        const size_t comment = line.find('#');
+        if (comment != string::npos) {
+            line.erase(comment);
+        }
 
         istringstream words(line);
         string word;
