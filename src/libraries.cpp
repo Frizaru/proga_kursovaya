@@ -26,22 +26,19 @@ vector<Library> readLibraries(istream& input) {
             if (word.size() < 3) {
                 continue;
             }
-
             if (word[0] != '-' || word[1] != 'l') {
                 continue;
             }           
 
             const string name = word.substr(2);
+
             if (name[0] == '-') {
                 continue;
             }
-            
             if (name.find_first_not_of(nameCharacters) != string::npos) {
                 continue;
             }
-
             libraries.push_back({name, lineNumber});
-
         }
     }
 
@@ -54,6 +51,7 @@ set<string> readAllowedNames(istream& input) {
     while (input >> name) {
         allowed.insert(name);
     }
+
     return allowed;
 }
 
@@ -64,5 +62,6 @@ vector<Library> findForbidden(const vector<Library>& libraries, const set<string
             forbidden.push_back(library);
         }
     }
+    
     return forbidden;
 }

@@ -43,8 +43,8 @@ int main(int argc, char* argv[]) {
 
         ifstream allowedFile = openInput(argv[3]);
         
-        const auto allowed = readAllowedNames(allowedFile);
-        const auto forbidden = findForbidden(libraries, allowed);
+        const set<string> allowed = readAllowedNames(allowedFile);
+        const vector<Library> forbidden = findForbidden(libraries, allowed);
 
         for (const Library& library : forbidden) {
             cout << argv[2] << ':' << library.line << ": библиотека не разрешена: " << library.name << '\n';
@@ -61,17 +61,5 @@ int main(int argc, char* argv[]) {
         return 2;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
