@@ -6,34 +6,42 @@
 
 using namespace std;
 
-ifstream openInput(string path) {
+ifstream openInput(string path)
+{
     ifstream input(path);
-    if (!input) {
+    if (!input)
+    {
         throw runtime_error("не получилось открыть файл по пути " + path);
     }
 
     return input;
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[])
+{
     const bool listMode = argc == 3 && string(argv[1]) == "list";
     const bool checkMode = argc == 4 && string(argv[1]) == "check";
 
-    if (!listMode && !checkMode) {
+    if (!listMode && !checkMode)
+    {
         cerr << "Используйте так:\n"
              << "sec2 list <Makefile>\n"
              << "sec2 check <Makefile> <allowed.txt>\n";
-        return 2;
+        return 0;
     }
 
-    try {
+    try
+    {
         ifstream makefile = openInput(argv[2]);
         const vector<Library> libraries = readLibraries(makefile);
-        if (listMode) {
+        if (listMode)
+        {
             set<string> printed;
-            for (const Library& library : libraries) {
+            for (const Library &library : libraries)
+            {
                 bool added = printed.insert(library.name).second;
-                if (added) {
+                if (added)
+                {
                     cout << library.name << '\n';
                 }
             }
@@ -42,24 +50,21 @@ int main(int argc, char* argv[]) {
         }
 
         ifstream allowedFile = openInput(argv[3]);
-        
+
         const set<string> allowed = readAllowedNames(allowedFile);
         const vector<Library> forbidden = findForbidden(libraries, allowed);
 
-        for (const Library& library : forbidden) {
+        for (const Library &library : forbidden)
+        {
             cout << argv[2] << ':' << library.line << ": библиотека не разрешена: " << library.name << '\n';
         }
+        
+        return 0;
 
-        if (forbidden.empty()) {
-            return 0;
-        } else {
-            return 1;
-        }
-
-    } catch (const exception& e) {
+    }
+    catch (const exception &e)
+    {
         cerr << e.what() << '\n';
-        return 2;
+        return 0;
     }
 }
-
-

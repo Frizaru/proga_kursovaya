@@ -10,7 +10,7 @@ void testFlags() {
     istringstream input(
         "LDLIBS += -lm -lpthread\n"
         "\t$(CXX) main.o -lstdc++ -lm\n");
-    const auto libraries = readLibraries(input);
+    const vector<Library> libraries = readLibraries(input);
 
     assert(libraries.size() == 4);
     assert(libraries[0].name == "m");
@@ -24,7 +24,7 @@ void testJoinedFlags() {
     istringstream input(
         "LDLIBS = -l:libsample.a\n"
         "LDLIBS += -lz\n");
-    const auto libraries = readLibraries(input);
+    const vector<Library> libraries = readLibraries(input);
 
     assert(libraries.size() == 1);
     assert(libraries[0].name == "z");
@@ -39,7 +39,7 @@ void testAllowedNames() {
 
 void testForbiddenNames() {
     const vector<Library> libraries{{"m", 1}, {"z", 1}, {"z", 3}};
-    const auto forbidden = findForbidden(libraries, {"m"});
+    const vector<Library> forbidden = findForbidden(libraries, {"m"});
 
     assert(forbidden.size() == 2);
     assert(forbidden[0].name == "z");
