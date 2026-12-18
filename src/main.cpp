@@ -21,9 +21,9 @@ int main(int argc, char* argv[]) {
     const bool checkMode = argc == 4 && string(argv[1]) == "check";
 
     if (!listMode && !checkMode) {
-        cerr << "Usage:\n"
-             << "  sec2 list <Makefile>\n"
-             << "  sec2 check <Makefile> <allowed.txt>\n";
+        cerr << "Используйте так:\n"
+             << "sec2 list <Makefile>\n"
+             << "sec2 check <Makefile> <allowed.txt>\n";
         return 2;
     }
 
