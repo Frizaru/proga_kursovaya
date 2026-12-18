@@ -62,6 +62,7 @@ vector<Library> findForbidden(const vector<Library>& libraries, const set<string
             forbidden.push_back(library);
         }
     }
-    
+
     return forbidden;
 }
+

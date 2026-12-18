@@ -14,3 +14,5 @@ struct Library {
 vector<Library> readLibraries(istream& input);
 set<string> readAllowedNames(istream& input);
 vector<Library> findForbidden(const vector<Library>& libraries, const set<string>& allowed);
+
+
