@@ -1,16 +1,15 @@
 #include "libraries.hpp"
 
-#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
 
 using namespace std;
 
-ifstream openInput(const char* path) {
+ifstream openInput(string path) {
     ifstream input(path);
-    if (!input || filesystem::is_directory(path)) {
-        throw runtime_error(string("cannot open ") + path);
+    if (!input) {
+        throw runtime_error("не получилось открыть файл по пути " + path);
     }
 
     return input;
@@ -33,7 +32,8 @@ int main(int argc, char* argv[]) {
         if (listMode) {
             set<string> printed;
             for (const Library& library : libraries) {
-                if (printed.insert(library.name).second) {
+                bool added = printed.insert(library.name).second;
+                if (added) {
                     cout << library.name << '\n';
                 }
             }
@@ -47,8 +47,7 @@ int main(int argc, char* argv[]) {
         const auto forbidden = findForbidden(libraries, allowed);
 
         for (const Library& library : forbidden) {
-            cout << argv[2] << ':' << library.line
-                 << ": библиотека не разрешена: " << library.name << '\n';
+            cout << argv[2] << ':' << library.line << ": библиотека не разрешена: " << library.name << '\n';
         }
 
         if (forbidden.empty()) {
@@ -57,8 +56,8 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-    } catch (const exception& error) {
-        cerr << "sec2: " << error.what() << '\n';
+    } catch (const exception& e) {
+        cerr << e.what() << '\n';
         return 2;
     }
 }

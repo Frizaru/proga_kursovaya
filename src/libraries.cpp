@@ -23,14 +23,25 @@ vector<Library> readLibraries(istream& input) {
         istringstream words(line);
         string word;
         while (words >> word) {
-            if (word.size() < 3 || word.compare(0, 2, "-l") != 0) {
+            if (word.size() < 3) {
                 continue;
             }
 
+            if (word[0] != '-' || word[1] != 'l') {
+                continue;
+            }           
+
             const string name = word.substr(2);
-            if (name.front() != '-' && name.find_first_not_of(nameCharacters) == string::npos) {
-                libraries.push_back({name, lineNumber});
+            if (name[0] == '-') {
+                continue;
             }
+            
+            if (name.find_first_not_of(nameCharacters) != string::npos) {
+                continue;
+            }
+
+            libraries.push_back({name, lineNumber});
+
         }
     }
 
